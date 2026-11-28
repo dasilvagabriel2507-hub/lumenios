@@ -33,6 +33,25 @@ for n in config profile local; do
 done
 chmod +x "$tmp"/etc/local.d/*.start "$tmp"/home/lumen/.local/bin/*
 
+# Login automatico no tty1 usando o getty do busybox (nao depende do agetty)
+cat > "$tmp/etc/inittab" <<'EOF'
+::sysinit:/sbin/openrc sysinit
+::sysinit:/sbin/openrc boot
+::wait:/sbin/openrc default
+
+tty1::respawn:/sbin/getty -n -l /usr/local/bin/lumen-login 38400 tty1
+tty2::respawn:/sbin/getty 38400 tty2
+
+::ctrlaltdel:/sbin/reboot
+::shutdown:/sbin/openrc shutdown
+EOF
+mkdir -p "$tmp/usr/local/bin"
+cat > "$tmp/usr/local/bin/lumen-login" <<'EOF'
+#!/bin/sh
+exec su -l lumen
+EOF
+chmod +x "$tmp/usr/local/bin/lumen-login"
+
 # Servicos
 rc_add devfs sysinit
 rc_add dmesg sysinit
