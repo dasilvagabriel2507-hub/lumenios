@@ -91,6 +91,16 @@ exec su -l lumen
 EOF
 chmod +x "$tmp/usr/local/bin/lumen-login"
 
+# Em maquinas virtuais (sem 3D), usa renderizacao por software
+mkdir -p "$tmp/etc/profile.d"
+cat > "$tmp/etc/profile.d/lumen-vm.sh" <<'EOF'
+if grep -qi hypervisor /proc/cpuinfo 2>/dev/null; then
+	export WLR_RENDERER=pixman
+	export WLR_NO_HARDWARE_CURSORS=1
+	export LIBGL_ALWAYS_SOFTWARE=1
+fi
+EOF
+
 # Servicos
 rc_add devfs sysinit
 rc_add dmesg sysinit
