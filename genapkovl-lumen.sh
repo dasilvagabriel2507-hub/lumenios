@@ -18,8 +18,47 @@ trap cleanup EXIT
 mkdir -p "$tmp/etc/apk"
 echo "$HOSTNAME" > "$tmp/etc/hostname"
 printf '%s\n' "main" "community" > /dev/null   # repos sao tratados pelo mkimage
+# Pacotes instalados no boot a partir da propria ISO (modo live/diskless)
 cat > "$tmp/etc/apk/world" <<EOF
 alpine-base
+eudev
+udev-init-scripts
+udev-init-scripts-openrc
+seatd
+dbus
+sway
+swaybg
+swayidle
+swaylock
+foot
+waybar
+wofi
+mako
+grim
+slurp
+wl-clipboard
+mesa-dri-gallium
+mesa-egl
+mesa-gbm
+libinput
+pipewire
+pipewire-pulse
+wireplumber
+pipewire-alsa
+networkmanager
+networkmanager-wifi
+networkmanager-tui
+font-inter
+font-jetbrains-mono
+font-awesome
+nano
+htop
+nodejs
+npm
+libgcc
+libstdc++
+ripgrep
+git
 EOF
 
 # Arquivos do tema/desktop (inittab, home do usuario, scripts de boot...)
